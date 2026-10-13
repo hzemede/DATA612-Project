@@ -1,9 +1,7 @@
+
+data/raw/METR-LA.h5
+
+
 .venv/
 __pycache__/
 .ipynb_checkpoints/
-.DS_Store
-
-data/raw/*
-data/processed/*
-models/*.pt
-models/*.pth

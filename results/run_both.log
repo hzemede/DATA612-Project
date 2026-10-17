@@ -1,0 +1,55 @@
+/Users/skull13/SCHOOL/DATA612/.venv/lib/python3.9/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/Users/skull13/SCHOOL/DATA612/.venv/lib/python3.9/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+device: mps  |  dataset: temporal  |  mask channel: True  |  seeds: [1, 2, 3]
+
+  seed 1: test MAE 3.403 mph  RMSE 8.634  (39 epochs, 34s, 167,116 params)
+  seed 2: test MAE 3.406 mph  RMSE 8.718  (35 epochs, 27s, 167,116 params)
+  seed 3: test MAE 3.414 mph  RMSE 8.704  (25 epochs, 20s, 167,116 params)
+
+temporal: mean test MAE 3.408 mph (std 0.005, n=3 seeds)
+
+temporal transformer (seed 1)
+-----------------------------
+  overall      MAE  3.403   RMSE  8.634   MAPE 10.29%   n=55,320
+  by horizon:
+     15 min    MAE  2.502   RMSE  6.270   MAPE  6.82%
+     30 min    MAE  3.406   RMSE  8.661   MAPE  9.88%
+     60 min    MAE  4.652   RMSE 10.959   MAPE 15.83%
+  by condition:
+     below 45 mph         MAE 14.804   RMSE 22.386   n=5,232
+     at/above 45 mph      MAE  2.212   RMSE  5.475   n=50,088
+     weekday peak hours   MAE  5.357   RMSE 12.729   n=10,800
+     off peak             MAE  2.928   RMSE  7.302   n=44,520
+
+saved results/temporal_scores.json
+
+########################################
+
+/Users/skull13/SCHOOL/DATA612/.venv/lib/python3.9/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/Users/skull13/SCHOOL/DATA612/.venv/lib/python3.9/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+device: mps  |  dataset: spatial  |  mask channel: True  |  seeds: [1, 2, 3]
+
+  seed 1: test MAE 3.042 mph  RMSE 7.445  (24 epochs, 20s, 167,756 params)
+  seed 2: test MAE 3.081 mph  RMSE 7.678  (34 epochs, 27s, 167,756 params)
+  seed 3: test MAE 3.048 mph  RMSE 7.628  (30 epochs, 23s, 167,756 params)
+
+spatial: mean test MAE 3.057 mph (std 0.017, n=3 seeds)
+
+spatial transformer (seed 1)
+----------------------------
+  overall      MAE  3.042   RMSE  7.445   MAPE  9.04%   n=55,320
+  by horizon:
+     15 min    MAE  2.346   RMSE  5.298   MAPE  6.49%
+     30 min    MAE  3.028   RMSE  7.372   MAPE  8.72%
+     60 min    MAE  3.942   RMSE  9.427   MAPE 12.64%
+  by condition:
+     below 45 mph         MAE 12.774   RMSE 19.515   n=5,232
+     at/above 45 mph      MAE  2.026   RMSE  4.630   n=50,088
+     weekday peak hours   MAE  4.557   RMSE 10.685   n=10,800
+     off peak             MAE  2.675   RMSE  6.417   n=44,520
+
+saved results/spatial_scores.json

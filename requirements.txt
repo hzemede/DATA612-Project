@@ -7,4 +7,4 @@ tables
 torch
 joblib
 jupyter
-ipykernel
+ipykernelscipy

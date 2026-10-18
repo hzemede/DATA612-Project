@@ -65,12 +65,31 @@ def tensors(split: Split):
     return X, torch.from_numpy(split.y).float(), torch.from_numpy(split.y_mask).bool()
 
 
+def split_val(val: Split) -> tuple[Split, Split]:
+    """Cut the validation set in two, chronologically.
+
+    The first half stops training, the second half chooses between models. Used
+    for both at once, a validation score is the minimum taken over every epoch,
+    so it is biased low, and more so for a wider model that has more chances to
+    find a lucky epoch. That is what made validation prefer k=5 at sensors
+    where k=5 is the worst choice on test.
+    """
+    cut = len(val) // 2
+    halves = []
+    for sl in (slice(None, cut), slice(cut, None)):
+        halves.append(Split(X=val.X[sl], y=val.y[sl], X_mask=val.X_mask[sl],
+                            y_mask=val.y_mask[sl], x_ts=val.x_ts[sl], y_ts=val.y_ts[sl]))
+    return halves[0], halves[1]
+
+
 def run_one(data: dict[str, Split], scaler: Scaler, seed: int, device, args) -> dict:
     torch.manual_seed(seed)
     np.random.seed(seed)
 
+    stop_on, select_on = split_val(data["val"])
     Xtr, ytr, mtr = tensors(data["train"])
-    Xva, yva, mva = tensors(data["val"])
+    Xva, yva, mva = tensors(stop_on)
+    Xsel, ysel, msel = tensors(select_on)
     Xte, _, _ = tensors(data["test"])
 
     loader = DataLoader(TensorDataset(Xtr, ytr, mtr), batch_size=args.batch_size,
@@ -97,10 +116,12 @@ def run_one(data: dict[str, Split], scaler: Scaler, seed: int, device, args) -> 
 
     model.load_state_dict(best_state)
     scores = evaluate(data["test"], predict(model, Xte, device), scaler)
-    # The best validation MAE, in standardized units. Model selection must use
-    # this and never the test score, otherwise the reported test number is
-    # chosen for looking good rather than measured on untouched data.
-    scores["_val_mae"] = best
+    # Selection score, measured on the half of validation that early stopping
+    # never saw, at the single chosen checkpoint. Not a minimum over epochs, so
+    # it does not flatter wider models.
+    sel_pred = predict(model, Xsel, device)
+    scores["_val_mae"] = float(np.abs(sel_pred - ysel.numpy())[msel.numpy()].mean())
+    scores["_stop_mae"] = best          # kept for comparison with the old protocol
     return scores
 
 

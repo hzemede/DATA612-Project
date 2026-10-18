@@ -52,9 +52,11 @@ def main() -> None:
 
     device = pick_device()
     print(f"device {device} | {len(index)} sensors | k {args.k} | seeds {args.seeds}\n")
-    header = f"{'sensor':<9}{'cong%':>7}" + "".join(f"{'k=' + str(k):>10}" for k in args.k)
-    print(header + f"{'best k':>9}")
-    print("-" * len(header + "   best k"))
+    header = (f"{'sensor':<9}{'cong%':>7}" + "".join(f"{'k=' + str(k):>10}" for k in args.k)
+              + f"{'k*':>9}{'test@k*':>11}")
+    print("  (test MAE per k; k* chosen on VALIDATION, not on these columns)")
+    print(header)
+    print("-" * len(header))
 
     rows = []
     for _, meta in index.iterrows():
@@ -63,26 +65,31 @@ def main() -> None:
         path = MULTI_DIR / f"{sensor}.npz"
         t0 = time.time()
 
-        per_k = {}
+        per_k, val_k = {}, {}
         for k in args.k:
             data = load_sensor(path, slice(0, k + 1))
             scores = [run_one(data, scaler, s, device, args) for s in args.seeds]
             maes = [r["overall"]["MAE"] for r in scores]
+            vals = [r["_val_mae"] for r in scores]
             per_k[k] = float(np.mean(maes))
+            val_k[k] = float(np.mean(vals))
             rows.append({
                 "sensor": sensor,
                 "congestion_rate": float(meta["congestion_rate"]),
                 "k": k,
+                "val_mae": float(np.mean(vals)),
                 "mae": float(np.mean(maes)),
                 "mae_std": float(np.std(maes)),
                 "mae_congested": float(np.mean([r["congested"]["MAE"] for r in scores])),
                 "per_seed": ";".join(f"{v:.4f}" for v in maes),
             })
 
-        best_k = min(per_k, key=per_k.get)
+        # k is chosen on validation. The test column is then simply read off at
+        # that k, never searched over.
+        best_k = min(val_k, key=val_k.get)
         cells = "".join(f"{per_k[k]:>10.3f}" for k in args.k)
         print(f"{sensor:<9}{meta['congestion_rate']*100:>6.1f}%{cells}{best_k:>9}"
-              f"   ({time.time()-t0:.0f}s)")
+              f"{per_k[best_k]:>11.3f}   ({time.time()-t0:.0f}s)")
 
     df = pd.DataFrame(rows)
     RESULTS.mkdir(exist_ok=True)

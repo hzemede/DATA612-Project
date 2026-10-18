@@ -96,7 +96,12 @@ def run_one(data: dict[str, Split], scaler: Scaler, seed: int, device, args) -> 
                 break
 
     model.load_state_dict(best_state)
-    return evaluate(data["test"], predict(model, Xte, device), scaler)
+    scores = evaluate(data["test"], predict(model, Xte, device), scaler)
+    # The best validation MAE, in standardized units. Model selection must use
+    # this and never the test score, otherwise the reported test number is
+    # chosen for looking good rather than measured on untouched data.
+    scores["_val_mae"] = best
+    return scores
 
 
 def main() -> None:

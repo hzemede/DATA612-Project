@@ -182,6 +182,12 @@ def main() -> None:
     p.add_argument("--direction", choices=["row", "column"], default="row")
     p.add_argument("--min-congestion", type=float, default=0.0,
                    help="only keep sensors congested at least this often, e.g. 0.05")
+    p.add_argument("--max-congestion", type=float, default=1.0,
+                   help="drop degenerate sensors, e.g. 0.80. Two METR-LA sensors sit "
+                        "near 99%% congested, which is a stuck reading rather than a road")
+    p.add_argument("--stratified", type=int, default=None,
+                   help="sample this many sensors spread evenly across the congestion "
+                        "range, rather than taking the most congested ones")
     p.add_argument("--limit", type=int, default=None)
     p.add_argument("--out", default="multi")
     args = p.parse_args()
@@ -195,10 +201,25 @@ def main() -> None:
 
     if args.all_sensors:
         rates = {s: congestion_rate(df, s) for s in sensor_ids}
-        chosen = [s for s, r in sorted(rates.items(), key=lambda kv: -kv[1])
-                  if r >= args.min_congestion]
-        print(f"{len(chosen)} of {len(sensor_ids)} sensors are congested at least "
-              f"{args.min_congestion*100:.0f}% of the time")
+        eligible = [(s, r) for s, r in rates.items()
+                    if args.min_congestion <= r <= args.max_congestion]
+        eligible.sort(key=lambda kv: -kv[1])
+        print(f"{len(eligible)} of {len(sensor_ids)} sensors fall between "
+              f"{args.min_congestion*100:.0f}% and {args.max_congestion*100:.0f}% congested")
+
+        if args.stratified:
+            # Spread the sample evenly over the congestion range so the result
+            # is not driven by whichever extreme we happened to pick. This also
+            # lets us ask whether the benefit of neighbours grows with how
+            # congested a sensor actually is.
+            n = min(args.stratified, len(eligible))
+            picks = np.linspace(0, len(eligible) - 1, n).round().astype(int)
+            chosen = [eligible[i][0] for i in dict.fromkeys(picks)]
+            print(f"sampling {len(chosen)} spread across that range "
+                  f"({eligible[picks[0]][1]*100:.1f}% down to "
+                  f"{eligible[picks[-1]][1]*100:.1f}% congested)")
+        else:
+            chosen = [s for s, _ in eligible]
         if args.limit:
             chosen = chosen[: args.limit]
     else:

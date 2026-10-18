@@ -44,13 +44,17 @@ def load_raw() -> tuple[pd.DataFrame, list[str], np.ndarray]:
         sys.exit(f"Missing {h5}.\nThis file is gitignored. Download METR-LA.h5 "
                  f"and place it in {RAW_DIR}/ before running this.")
 
-    import tables                                   # noqa: F401  (pandas needs it)
-    with tables.open_file(h5, mode="r") as f:
-        speeds = f.root.df.block0_values.read()
-        sensors = f.root.df.axis0.read()
-        timestamps = f.root.df.axis1.read()
+    # Read with h5py rather than PyTables. The file is a pandas HDF5 table, so
+    # the arrays sit at known paths and h5py gets them directly. PyTables needs
+    # the HDF5 C libraries compiled locally, which is an easy thing to get stuck
+    # on; h5py ships wheels and is already present as a TensorFlow dependency.
+    import h5py
+    with h5py.File(h5, "r") as f:
+        speeds = f["df"]["block0_values"][:]
+        sensors = f["df"]["axis0"][:]
+        timestamps = f["df"]["axis1"][:]
 
-    sensor_ids = [s.decode("utf-8") for s in sensors]
+    sensor_ids = [s.decode("utf-8") if isinstance(s, bytes) else str(s) for s in sensors]
     df = pd.DataFrame(speeds, index=pd.to_datetime(timestamps, unit="ns"),
                       columns=sensor_ids)
     df.index.name = "timestamp"

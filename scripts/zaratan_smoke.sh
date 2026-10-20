@@ -9,7 +9,7 @@
 # Everything else follows the documented Zaratan syntax.
 
 #SBATCH --job-name=d612-smoke
-#SBATCH --account=CHANGEME
+#SBATCH --account=msml612-class
 #SBATCH --partition=gpu
 #SBATCH --gpus=a100:1
 #SBATCH --ntasks=1
@@ -19,15 +19,14 @@
 #SBATCH --output=logs/smoke-%j.out
 #SBATCH --error=logs/smoke-%j.out
 
-set -euo pipefail
+set -eo pipefail
 mkdir -p logs
 
 echo "host $(hostname)   started $(date)"
 nvidia-smi || { echo "no GPU visible: check --partition=gpu and --gpus"; exit 1; }
 
 source /etc/profile          # Zaratan's own examples do this before module load
-module load python
-source "$HOME/d612env/bin/activate"
+module load pytorch
 
 cd "$SLURM_SUBMIT_DIR"
 python - <<'PY'

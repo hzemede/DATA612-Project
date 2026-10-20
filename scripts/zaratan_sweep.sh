@@ -9,7 +9,7 @@
 # and Zaratan's docs say not to start jobs there.
 
 #SBATCH --job-name=d612-sweep
-#SBATCH --account=CHANGEME
+#SBATCH --account=msml612-class
 #SBATCH --partition=gpu
 #SBATCH --gpus=a100:1
 #SBATCH --ntasks=1
@@ -20,15 +20,14 @@
 #SBATCH --output=logs/sweep-%A_%a.out
 #SBATCH --error=logs/sweep-%A_%a.out
 
-set -euo pipefail
+set -eo pipefail
 mkdir -p logs results
 
 SENSORS=(716955 773012 717498 772140 717465 717608)
 SENSOR=${SENSORS[$SLURM_ARRAY_TASK_ID]}
 
 source /etc/profile
-module load python
-source "$HOME/d612env/bin/activate"
+module load pytorch
 cd "$SLURM_SUBMIT_DIR"
 
 echo "task $SLURM_ARRAY_TASK_ID -> sensor $SENSOR on $(hostname)"

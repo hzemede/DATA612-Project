@@ -94,7 +94,13 @@ def run_one(data: dict[str, Split], scaler: Scaler, seed: int, device, args) -> 
 
     loader = DataLoader(TensorDataset(Xtr, ytr, mtr), batch_size=args.batch_size,
                         shuffle=True)
-    model = TrafficTransformer(n_channels=Xtr.shape[2]).to(device)
+    # getattr so callers that do not sweep architecture keep the old defaults.
+    model = TrafficTransformer(
+        n_channels=Xtr.shape[2],
+        d_model=getattr(args, "d_model", 64),
+        n_heads=getattr(args, "n_heads", 4),
+        n_layers=getattr(args, "n_layers", 2),
+    ).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=args.lr)
 
     t_train = time.time()

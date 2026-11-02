@@ -97,8 +97,11 @@ def run_one(data: dict[str, Split], scaler: Scaler, seed: int, device, args) -> 
     model = TrafficTransformer(n_channels=Xtr.shape[2]).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=args.lr)
 
+    t_train = time.time()
+    epochs_run = 0
     best, best_state, bad = float("inf"), None, 0
     for _ in range(args.epochs):
+        epochs_run += 1
         model.train()
         for xb, yb, mb in loader:
             opt.zero_grad()
@@ -114,8 +117,23 @@ def run_one(data: dict[str, Split], scaler: Scaler, seed: int, device, args) -> 
             if bad >= args.patience:
                 break
 
+    train_seconds = time.time() - t_train
+
     model.load_state_dict(best_state)
-    scores = evaluate(data["test"], predict(model, Xte, device), scaler)
+
+    # Inference timing, measured after a warm-up pass so the first-call
+    # compilation and memory allocation are not counted as model cost.
+    predict(model, Xte[:256], device)
+    t_pred = time.time()
+    test_pred = predict(model, Xte, device)
+    predict_seconds = time.time() - t_pred
+
+    scores = evaluate(data["test"], test_pred, scaler)
+    scores["_train_seconds"] = float(train_seconds)
+    scores["_epochs_run"] = int(epochs_run)
+    scores["_predict_seconds"] = float(predict_seconds)
+    scores["_predict_ms_per_window"] = float(predict_seconds / len(Xte) * 1000)
+    scores["_n_params"] = int(model.n_parameters())
     # Selection score, measured on the half of validation that early stopping
     # never saw, at the single chosen checkpoint. Not a minimum over epochs, so
     # it does not flatter wider models.

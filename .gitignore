@@ -5,3 +5,6 @@ data/raw/METR-LA.h5
 .venv/
 __pycache__/
 .ipynb_checkpoints/
+.DS_Store
+logs/*.out
+results/smoke.csv

@@ -1,0 +1,55 @@
+/Users/skull13/SCHOOL/DATA612/.venv/lib/python3.9/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/Users/skull13/SCHOOL/DATA612/.venv/lib/python3.9/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+device mps | 6 sensors | k [0, 1, 2, 3, 5] | 4 folds | seeds [1, 2]
+
+--- sensor 716955  (73.2% congested) ---
+   k=0: rolling val 0.2610  test 5.480   folds [0.27  0.24  0.268 0.266]
+   k=1: rolling val 0.2551  test 5.454   folds [0.267 0.238 0.256 0.26 ]
+   k=2: rolling val 0.2493  test 5.522   folds [0.262 0.225 0.255 0.254]
+   k=3: rolling val 0.2508  test 5.492   folds [0.262 0.222 0.257 0.261]
+   k=5: rolling val 0.2479  test 5.540   folds [0.258 0.223 0.251 0.26 ]
+   -> k* = 5 (chosen on rolling validation), test 5.540 vs baseline 5.480  (-1.1%)   [962s]
+
+--- sensor 773012  (43.6% congested) ---
+   k=0: rolling val 0.1901  test 4.040   folds [0.218 0.191 0.152 0.2  ]
+   k=1: rolling val 0.1793  test 3.598   folds [0.202 0.175 0.151 0.189]
+   k=2: rolling val 0.1746  test 4.746   folds [0.201 0.176 0.139 0.182]
+   k=3: rolling val 0.1767  test 4.685   folds [0.2   0.179 0.146 0.182]
+   k=5: rolling val 0.1693  test 4.576   folds [0.194 0.173 0.139 0.172]
+   -> k* = 5 (chosen on rolling validation), test 4.576 vs baseline 4.040  (-13.3%)   [1044s]
+
+--- sensor 717498  (26.2% congested) ---
+   k=0: rolling val 0.3161  test 4.469   folds [0.311 0.299 0.346 0.309]
+   k=1: rolling val 0.3110  test 4.863   folds [0.307 0.288 0.338 0.311]
+   k=2: rolling val 0.3054  test 4.974   folds [0.291 0.285 0.337 0.309]
+   k=3: rolling val 0.2958  test 5.038   folds [0.284 0.287 0.317 0.295]
+   k=5: rolling val 0.2821  test 4.933   folds [0.279 0.268 0.302 0.28 ]
+   -> k* = 5 (chosen on rolling validation), test 4.933 vs baseline 4.469  (-10.4%)   [1104s]
+
+--- sensor 772140  (18.4% congested) ---
+   k=0: rolling val 0.1914  test 3.900   folds [0.179 0.196 0.208 0.183]
+   k=1: rolling val 0.1850  test 3.786   folds [0.17  0.19  0.206 0.174]
+   k=2: rolling val 0.1818  test 3.806   folds [0.17  0.185 0.201 0.171]
+   k=3: rolling val 0.1820  test 4.346   folds [0.172 0.184 0.199 0.173]
+   k=5: rolling val 0.1806  test 4.045   folds [0.169 0.181 0.201 0.172]
+   -> k* = 5 (chosen on rolling validation), test 4.045 vs baseline 3.900  (-3.7%)   [817s]
+
+--- sensor 717465  (10.1% congested) ---
+   k=0: rolling val 0.1954  test 3.759   folds [0.209 0.181 0.209 0.183]
+   k=1: rolling val 0.1947  test 3.612   folds [0.217 0.178 0.205 0.179]
+   k=2: rolling val 0.1943  test 3.564   folds [0.218 0.179 0.202 0.179]
+   k=3: rolling val 0.1862  test 3.329   folds [0.213 0.166 0.197 0.169]
+   k=5: rolling val 0.1891  test 3.351   folds [0.225 0.169 0.192 0.171]
+   -> k* = 3 (chosen on rolling validation), test 3.329 vs baseline 3.759  (+11.4%)   [1092s]
+
+--- sensor 717608  (6.8% congested) ---
+   k=0: rolling val 0.1423  test 2.882   folds [0.139 0.127 0.156 0.147]
+   k=1: rolling val 0.1357  test 2.728   folds [0.138 0.124 0.144 0.137]
+   k=2: rolling val 0.1354  test 2.650   folds [0.141 0.119 0.149 0.132]
+   k=3: rolling val 0.1294  test 2.515   folds [0.134 0.114 0.141 0.129]
+   k=5: rolling val 0.1348  test 2.541   folds [0.125 0.136 0.144 0.134]
+   -> k* = 3 (chosen on rolling validation), test 2.515 vs baseline 2.882  (+12.7%)   [1051s]
+
+saved results/rolling.csv

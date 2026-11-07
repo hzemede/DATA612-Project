@@ -26,10 +26,16 @@ mkdir -p logs results
 SENSORS=(716955 773012 717498 772140 717465 717608)
 SENSOR=${SENSORS[$SLURM_ARRAY_TASK_ID]}
 
+echo "task $SLURM_ARRAY_TASK_ID starting on $(hostname)"
+# /etc/profile and module scripts can return non-zero on Zaratan, which
+# set -e turns into a silent exit with an empty log. Relax it here only.
+set +e
 source /etc/profile
 module load pytorch
+set -e
+python -c "import torch; print('torch', torch.__version__, 'cuda', torch.cuda.is_available())"
 cd "$SLURM_SUBMIT_DIR"
 
 echo "task $SLURM_ARRAY_TASK_ID -> sensor $SENSOR on $(hostname)"
-python src/ksweep.py --sensors "$SENSOR" --k 0 1 2 3 5 --seeds 1 2 3 \
+python -u src/ksweep.py --sensors "$SENSOR" --k 0 1 2 3 5 --seeds 1 2 3 \
     --out "sweep_${SENSOR}.csv"

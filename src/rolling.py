@@ -106,8 +106,15 @@ def main() -> None:
         t0 = time.time()
         print(f"--- sensor {sensor}  ({meta['congestion_rate']*100:.1f}% congested) ---")
 
+        # Some sensors have fewer than max(k) neighbours. Slicing past the end
+        # would silently reuse the same channels and mislabel the run, so skip
+        # any k the sensor cannot actually supply.
+        n_avail = len(str(meta["neighbors"]).split(","))
+        ks = [k for k in args.k if k <= n_avail]
+        if len(ks) < len(args.k):
+            print(f"   ({sensor} has {n_avail} neighbours, skipping k > {n_avail})")
         fold_scores, final_scores = {}, {}
-        for k in args.k:
+        for k in ks:
             data = load_sensor(path, slice(0, k + 1))
             pool = _concat(data["train"], data["val"])
 
@@ -135,7 +142,7 @@ def main() -> None:
                   f"test {final_scores[k]:.3f}   folds "
                   f"{np.round(per_fold, 3)}")
 
-        kstar = min((k for k in args.k if k != 0), key=lambda k: fold_scores[k])
+        kstar = min((k for k in ks if k != 0), key=lambda k: fold_scores[k])
         base, chosen = final_scores[0], final_scores[kstar]
         print(f"   -> k* = {kstar} (chosen on rolling validation), "
               f"test {chosen:.3f} vs baseline {base:.3f}  "

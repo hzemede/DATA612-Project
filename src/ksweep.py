@@ -65,8 +65,15 @@ def main() -> None:
         path = MULTI_DIR / f"{sensor}.npz"
         t0 = time.time()
 
+        # Some sensors have fewer than max(k) neighbours. Slicing past the end
+        # would silently reuse the same channels and mislabel the run, so skip
+        # any k the sensor cannot actually supply.
+        n_avail = len(str(meta["neighbors"]).split(","))
+        ks = [k for k in args.k if k <= n_avail]
+        if len(ks) < len(args.k):
+            print(f"   ({sensor} has {n_avail} neighbours, skipping k > {n_avail})")
         per_k, val_k = {}, {}
-        for k in args.k:
+        for k in ks:
             data = load_sensor(path, slice(0, k + 1))
             scores = [run_one(data, scaler, s, device, args) for s in args.seeds]
             maes = [r["overall"]["MAE"] for r in scores]
@@ -87,7 +94,8 @@ def main() -> None:
         # k is chosen on validation. The test column is then simply read off at
         # that k, never searched over.
         best_k = min(val_k, key=val_k.get)
-        cells = "".join(f"{per_k[k]:>10.3f}" for k in args.k)
+        cells = "".join(f"{per_k[k]:>10.3f}" if k in per_k else f"{'-':>10}"
+                        for k in args.k)
         print(f"{sensor:<9}{meta['congestion_rate']*100:>6.1f}%{cells}{best_k:>9}"
               f"{per_k[best_k]:>11.3f}   ({time.time()-t0:.0f}s)")
 

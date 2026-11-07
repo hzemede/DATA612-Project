@@ -159,13 +159,18 @@ def main() -> None:
     p.add_argument("--sensors", nargs="*", default=None,
                    help="restrict to these sensors, for a focused re-check")
     p.add_argument("--out", default="multi_sensor.csv")
+    p.add_argument("--data-dir", default="multi",
+                   help="folder under data/processed/ written by prepare.py --out, "
+                        "e.g. multi_col for column-direction neighbours")
     args = p.parse_args()
 
-    index = pd.read_csv(MULTI_DIR / "index.csv", dtype={"sensor": str})
+    data_dir = ROOT / "data" / "processed" / args.data_dir
+    index = pd.read_csv(data_dir / "index.csv", dtype={"sensor": str})
     if args.sensors:
         index = index[index.sensor.isin(args.sensors)].reset_index(drop=True)
     device = pick_device()
-    print(f"device {device} | {len(index)} sensors | seeds {args.seeds}\n")
+    print(f"device {device} | {len(index)} sensors | seeds {args.seeds} | "
+          f"data {args.data_dir}\n")
     print(f"{'sensor':<10}{'cong%':>7}{'target only':>13}{'+neighbours':>13}"
           f"{'gain':>8}{'gain%':>8}{'cong gain%':>12}")
     print("-" * 71)
@@ -174,7 +179,7 @@ def main() -> None:
     for _, meta in index.iterrows():
         sensor = meta["sensor"]
         scaler = Scaler(mean=float(meta["scaler_mean"]), std=float(meta["scaler_std"]))
-        path = MULTI_DIR / f"{sensor}.npz"
+        path = data_dir / f"{sensor}.npz"
         t0 = time.time()
 
         arm_scores = {}

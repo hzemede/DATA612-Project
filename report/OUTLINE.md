@@ -2,9 +2,11 @@
 
 DATA612 Group 10. Due **December 3, 2026**.
 
-Format, page limit and template are still to be confirmed with the TA. This
-outline assumes a standard paper layout of about 8 pages plus references; trim
-sections 6.4 to 6.8 first if the limit is shorter.
+Sections follow the course's final report guidelines. Page limit and template
+are not specified there; this assumes about 8 pages plus references.
+
+Grading: data prep 10, NN design 25, clean reproducible code 20, high
+performance 25, paper and presentation 10, references 10.
 
 Working title: *Do Neighbouring Sensors Help? Spatial Context for Transformer
 Traffic Forecasting on METR-LA*
@@ -25,7 +27,7 @@ to the README section that holds the results.
   evidence of a time shift at congested sensors.
 - One-line takeaway: the hypothesis was wrong, and why it was wrong is the result.
 
-## 2. Introduction (H, about 0.75 page)
+## 2. Problem Statement (H, about 0.75 page) [required section]
 
 - Why traffic forecasting matters: routing, traffic management, road capacity
   (reuse the proposal's Significance section).
@@ -34,7 +36,7 @@ to the README section that holds the results.
 - Research question, both halves, stated exactly as in the proposal.
 - Summary of contributions, as 3 or 4 bullets.
 
-## 3. Related work (H, about 0.5 page)
+## 3. Related Work (H, about 0.75 page) [required section; rubric item 6, 10 points]
 
 - METR-LA and the standard benchmark setup: Li et al., *Diffusion Convolutional
   Recurrent Neural Network* (DCRNN), ICLR 2018, which introduced the dataset.
@@ -48,7 +50,7 @@ to the README section that holds the results.
   paper itself; our single-sensor setup is not directly comparable to their
   whole-network results anyway.
 
-## 4. Data (H, about 1 page)
+## 4. Data (H, about 1 page) [rubric item 1, 10 points: show how much data was processed and curated]
 
 - METR-LA: 207 sensors, 5-minute speeds, March 1 to June 27, 2012; directed
   adjacency matrix.
@@ -64,7 +66,7 @@ to the README section that holds the results.
 - **Figure 1:** speed over one week at a congested and a free-flowing sensor
   (from the EDA notebook).
 
-## 5. Method (R, about 1 page)
+## 5. Architecture and its Significance (R, about 1 page) [required section; rubric item 2, 25 points]
 
 - Model: encoder-only transformer built on PyTorch's `nn.TransformerEncoder`,
   sinusoidal positional encoding, about 167k parameters. Both arms identical
@@ -79,7 +81,7 @@ to the README section that holds the results.
 - Compute: Zaratan job arrays on fractional A100 slices; laptop GPU for the rest.
 - **Figure 2:** diagram of the two arms (same model, different inputs).
 
-## 6. Results (R, about 3 pages)
+## 6. Evaluation Results (R, about 3 pages) [required section; rubric item 4, 25 points]
 
 Each subsection: one table or figure, two or three sentences of what it shows.
 
@@ -107,7 +109,7 @@ Each subsection: one table or figure, two or three sentences of what it shows.
 - Practical lesson for anyone forecasting time series: test on the future,
   never mix periods, check results across many units before trusting one.
 
-## 8. Limitations and future work (R+H, about 0.5 page)
+## 8. Limitations / Future Scope (R+H, about 0.5 page) [required section]
 
 - Four months of data: no seasons or holidays in training. A longer dataset or
   calendar features would address the shift directly.
@@ -128,16 +130,24 @@ Graders compare against the proposal, so state these plainly:
 - Added beyond the proposal: the 20-sensor study, rolling-origin validation,
   the direction comparison and the time-shift analysis.
 
-## 10. AI use statement (R+H, required by the syllabus)
+## 10. AI use statement (R+H)
 
-The syllabus allows AI tools but requires their use to be documented. Draft
-together; it should say plainly what AI was used for (for example code
-writing and debugging, cluster setup, analysis scripts, README and report
-drafting) and that both authors checked and are responsible for the results.
+The syllabus permits generative AI only for brainstorming, refining research
+questions, finding information, drafting outlines and checking grammar and
+style. It does **not** permit AI for completing group projects, and any use must
+be documented. How AI use in this project should be described, and whether it
+is acceptable, needs to be settled with the instructor before submission.
 
-## 11. Team contributions (R+H)
+## 11. Group members, contributions, tools, source code [required]
 
-Fill in the proposal's responsibilities table, which still says TBD.
+- Names of the group members. The guidelines say 3 to 5 students; the group
+  has 2, so confirm this was approved when the proposal was accepted.
+- Each member's achieved contribution (the proposal's table still says TBD).
+- Implementation tools: Python, PyTorch, NumPy, pandas, scikit-learn, h5py,
+  Matplotlib, UMD Zaratan (Slurm).
+- Source code and data: link to github.com/hzemede/DATA612-Project.
+  Rubric item 3 (20 points) rewards reproducing results with no extra work, so
+  check that a fresh clone runs from the README alone.
 
 ## References
 

@@ -49,7 +49,7 @@ Target sensor `773869` plus 5 neighbours, three seeds per model.
 | **Transformer, plus 5 neighbours** | **3.057** | **7.445** | **2.346** | **3.028** | **3.942** |
 
 Neighbours lower error by **0.35 mph, or 10.3%** (paired across seeds,
-p < 0.0001). The two models differ by 320 parameters out of about 167,000, so
+p < 0.0001). The two models differ by 640 parameters out of about 167,000, so
 the gain comes from the neighbour data and not from model size. At this sensor
 the gain is largest in congestion (13.7%), at weekday peak hours (14.9%) and at
 the 60 minute horizon (15.3%).

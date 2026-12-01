@@ -1,0 +1,111 @@
+device mps | sensors ['716955', '773012', '717498', '772140', '717465', '717608'] | seeds [1, 2, 3, 4, 5] | dropout 0.1
+
+--- 716955  neighbour offline, target working: train 10.9%  test 12.6%
+   target_only        seed 1  MAE 5.509  all working 5.582  neighbour off 5.214  [15s]
+   target_only        seed 2  MAE 5.471  all working 5.534  neighbour off 5.214  [20s]
+   target_only        seed 3  MAE 5.464  all working 5.543  neighbour off 5.143  [19s]
+   target_only        seed 4  MAE 5.488  all working 5.582  neighbour off 5.107  [16s]
+   target_only        seed 5  MAE 5.481  all working 5.541  neighbour off 5.235  [20s]
+   plus_neighbours    seed 1  MAE 5.758  all working 5.897  neighbour off 5.191  [16s]
+   plus_neighbours    seed 2  MAE 5.842  all working 5.934  neighbour off 5.464  [16s]
+   plus_neighbours    seed 3  MAE 5.690  all working 5.842  neighbour off 5.071  [12s]
+   plus_neighbours    seed 4  MAE 5.750  all working 5.925  neighbour off 5.033  [19s]
+   plus_neighbours    seed 5  MAE 5.867  all working 6.020  neighbour off 5.242  [18s]
+   neighbour_dropout  seed 1  MAE 5.614  all working 5.736  neighbour off 5.117  [16s]
+   neighbour_dropout  seed 2  MAE 5.515  all working 5.640  neighbour off 5.007  [29s]
+   neighbour_dropout  seed 3  MAE 5.527  all working 5.638  neighbour off 5.074  [26s]
+   neighbour_dropout  seed 4  MAE 5.510  all working 5.654  neighbour off 4.922  [20s]
+   neighbour_dropout  seed 5  MAE 5.785  all working 5.974  neighbour off 5.015  [23s]
+--- 773012  neighbour offline, target working: train 11.2%  test 25.4%
+   target_only        seed 1  MAE 3.824  all working 2.627  neighbour off 6.567  [29s]
+   target_only        seed 2  MAE 3.699  all working 2.651  neighbour off 6.104  [29s]
+   target_only        seed 3  MAE 3.918  all working 2.604  neighbour off 6.932  [32s]
+   target_only        seed 4  MAE 3.912  all working 2.622  neighbour off 6.872  [29s]
+   target_only        seed 5  MAE 3.774  all working 2.565  neighbour off 6.547  [35s]
+   plus_neighbours    seed 1  MAE 4.720  all working 2.508  neighbour off 9.791  [22s]
+   plus_neighbours    seed 2  MAE 4.474  all working 2.498  neighbour off 9.005  [32s]
+   plus_neighbours    seed 3  MAE 4.741  all working 2.491  neighbour off 9.899  [17s]
+   plus_neighbours    seed 4  MAE 4.586  all working 2.431  neighbour off 9.528  [30s]
+   plus_neighbours    seed 5  MAE 4.857  all working 2.438  neighbour off 10.406  [28s]
+   neighbour_dropout  seed 1  MAE 3.460  all working 2.425  neighbour off 5.834  [26s]
+   neighbour_dropout  seed 2  MAE 3.467  all working 2.489  neighbour off 5.709  [30s]
+   neighbour_dropout  seed 3  MAE 3.560  all working 2.427  neighbour off 6.159  [38s]
+   neighbour_dropout  seed 4  MAE 3.426  all working 2.390  neighbour off 5.800  [30s]
+   neighbour_dropout  seed 5  MAE 3.683  all working 2.478  neighbour off 6.447  [25s]
+--- 717498  neighbour offline, target working: train 1.2%  test 31.3%
+   target_only        seed 1  MAE 4.476  all working 4.624  neighbour off 4.212  [14s]
+   target_only        seed 2  MAE 4.456  all working 4.642  neighbour off 4.125  [15s]
+   target_only        seed 3  MAE 4.487  all working 4.682  neighbour off 4.139  [9s]
+   target_only        seed 4  MAE 4.468  all working 4.660  neighbour off 4.127  [13s]
+   target_only        seed 5  MAE 4.475  all working 4.611  neighbour off 4.232  [17s]
+   plus_neighbours    seed 1  MAE 5.163  all working 4.432  neighbour off 6.467  [12s]
+   plus_neighbours    seed 2  MAE 5.378  all working 4.456  neighbour off 7.024  [15s]
+   plus_neighbours    seed 3  MAE 5.540  all working 4.371  neighbour off 7.626  [15s]
+   plus_neighbours    seed 4  MAE 5.142  all working 4.432  neighbour off 6.408  [19s]
+   plus_neighbours    seed 5  MAE 7.111  all working 4.400  neighbour off 11.946  [30s]
+   neighbour_dropout  seed 1  MAE 4.296  all working 4.343  neighbour off 4.212  [18s]
+   neighbour_dropout  seed 2  MAE 4.199  all working 4.398  neighbour off 3.844  [24s]
+   neighbour_dropout  seed 3  MAE 4.233  all working 4.349  neighbour off 4.027  [18s]
+   neighbour_dropout  seed 4  MAE 4.154  all working 4.329  neighbour off 3.841  [16s]
+   neighbour_dropout  seed 5  MAE 4.188  all working 4.323  neighbour off 3.948  [14s]
+--- 772140  neighbour offline, target working: train 0.7%  test 40.4%
+   target_only        seed 1  MAE 3.884  all working 4.088  neighbour off 3.640  [18s]
+   target_only        seed 2  MAE 3.914  all working 4.117  neighbour off 3.671  [25s]
+   target_only        seed 3  MAE 3.884  all working 4.061  neighbour off 3.672  [17s]
+   target_only        seed 4  MAE 3.891  all working 4.086  neighbour off 3.657  [18s]
+   target_only        seed 5  MAE 3.984  all working 4.166  neighbour off 3.767  [9s]
+   plus_neighbours    seed 1  MAE 4.761  all working 3.974  neighbour off 5.703  [18s]
+   plus_neighbours    seed 2  MAE 4.297  all working 3.957  neighbour off 4.704  [10s]
+   plus_neighbours    seed 3  MAE 5.434  all working 4.016  neighbour off 7.133  [21s]
+   plus_neighbours    seed 4  MAE 4.506  all working 4.023  neighbour off 5.084  [20s]
+   plus_neighbours    seed 5  MAE 4.244  all working 4.010  neighbour off 4.525  [9s]
+   neighbour_dropout  seed 1  MAE 3.764  all working 3.944  neighbour off 3.548  [12s]
+   neighbour_dropout  seed 2  MAE 3.800  all working 3.960  neighbour off 3.610  [19s]
+   neighbour_dropout  seed 3  MAE 3.819  all working 4.004  neighbour off 3.598  [25s]
+   neighbour_dropout  seed 4  MAE 3.790  all working 3.971  neighbour off 3.573  [19s]
+   neighbour_dropout  seed 5  MAE 3.770  all working 3.961  neighbour off 3.542  [21s]
+--- 717465  neighbour offline, target working: train 1.6%  test 0.8%
+   target_only        seed 1  MAE 3.706  all working 3.619  neighbour off 5.244  [40s]
+   target_only        seed 2  MAE 3.755  all working 3.671  neighbour off 5.241  [28s]
+   target_only        seed 3  MAE 3.749  all working 3.656  neighbour off 5.381  [32s]
+   target_only        seed 4  MAE 3.780  all working 3.692  neighbour off 5.327  [17s]
+   target_only        seed 5  MAE 3.707  all working 3.627  neighbour off 5.121  [31s]
+   plus_neighbours    seed 1  MAE 3.339  all working 3.270  neighbour off 4.559  [36s]
+   plus_neighbours    seed 2  MAE 3.317  all working 3.266  neighbour off 4.225  [15s]
+   plus_neighbours    seed 3  MAE 3.312  all working 3.280  neighbour off 3.866  [30s]
+   plus_neighbours    seed 4  MAE 3.386  all working 3.314  neighbour off 4.661  [11s]
+   plus_neighbours    seed 5  MAE 3.305  all working 3.279  neighbour off 3.755  [19s]
+   neighbour_dropout  seed 1  MAE 3.308  all working 3.243  neighbour off 4.462  [26s]
+   neighbour_dropout  seed 2  MAE 3.302  all working 3.263  neighbour off 3.981  [21s]
+   neighbour_dropout  seed 3  MAE 3.317  all working 3.265  neighbour off 4.239  [18s]
+   neighbour_dropout  seed 4  MAE 3.377  all working 3.289  neighbour off 4.928  [14s]
+   neighbour_dropout  seed 5  MAE 3.281  all working 3.208  neighbour off 4.570  [20s]
+--- 717608  neighbour offline, target working: train 3.8%  test 14.3%
+   target_only        seed 1  MAE 2.972  all working 3.326  neighbour off 1.448  [11s]
+   target_only        seed 2  MAE 2.934  all working 3.300  neighbour off 1.360  [15s]
+   target_only        seed 3  MAE 2.994  all working 3.360  neighbour off 1.422  [11s]
+   target_only        seed 4  MAE 2.945  all working 3.305  neighbour off 1.397  [18s]
+   target_only        seed 5  MAE 2.935  all working 3.299  neighbour off 1.369  [15s]
+   plus_neighbours    seed 1  MAE 2.600  all working 2.869  neighbour off 1.442  [25s]
+   plus_neighbours    seed 2  MAE 2.585  all working 2.850  neighbour off 1.443  [23s]
+   plus_neighbours    seed 3  MAE 2.598  all working 2.873  neighbour off 1.419  [19s]
+   plus_neighbours    seed 4  MAE 2.584  all working 2.855  neighbour off 1.420  [26s]
+   plus_neighbours    seed 5  MAE 2.688  all working 2.984  neighbour off 1.412  [25s]
+   neighbour_dropout  seed 1  MAE 2.558  all working 2.828  neighbour off 1.400  [36s]
+   neighbour_dropout  seed 2  MAE 2.558  all working 2.827  neighbour off 1.402  [37s]
+   neighbour_dropout  seed 3  MAE 2.556  all working 2.823  neighbour off 1.408  [38s]
+   neighbour_dropout  seed 4  MAE 2.527  all working 2.791  neighbour off 1.389  [32s]
+   neighbour_dropout  seed 5  MAE 2.646  all working 2.928  neighbour off 1.433  [25s]
+
+saved /Users/skull13/SCHOOL/DATA612/term-project/results/outage.csv
+
+Gain over target-only (%), positive = neighbours help
+
+        congested  lone_off_train  lone_off_test  nb_mae_gain%  nb_mae_all_working_gain%  nb_mae_neighbour_off_gain%  drop_mae_gain%  drop_mae_all_working_gain%  drop_mae_neighbour_off_gain%  drop_mae_congested_gain%  nb_mae_congested_gain%   nb_p  drop_p  drop_vs_nb_p
+sensor                                                                                                                                                                                                                                                                       
+716955      0.732           0.109          0.126        -5.447                    -6.613                      -0.343          -1.960                      -3.094                         3.003                     4.620                   1.163  0.001   0.103         0.011
+773012      0.436           0.112          0.254       -22.216                     5.381                     -47.260           8.009                       6.577                         9.309                     4.432                  -8.687  0.000   0.010         0.000
+717498      0.262           0.012          0.313       -26.700                     4.861                     -89.442           5.783                       6.364                         4.630                    10.498                 -17.449  0.031   0.000         0.018
+772140      0.184           0.007          0.404       -18.842                     2.625                     -47.498           3.138                       3.303                         2.918                     4.726                  -1.525  0.032   0.008         0.015
+717465      0.101           0.016          0.008        10.896                    10.157                      19.943          11.294                      10.933                        15.711                    12.938                   8.555  0.000   0.000         0.074
+717608      0.068           0.038          0.143        11.665                    13.004                      -1.983          13.093                      14.426                        -0.501                    25.648                  27.623  0.000   0.000         0.001

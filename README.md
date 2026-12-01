@@ -27,10 +27,19 @@ Neighbours help, but not where we expected, and which neighbours matters.
 - **Part of the congested loss is a shift over time.** At the 60 minute horizon,
   the value of neighbours falls to its lowest in the test month at all four
   congested sensors, which is why validation cannot see the problem coming.
+- **Most of the congested loss is neighbour outages, and it can be fixed.** In
+  the test month, neighbours of three congested sensors are offline (reading
+  0 mph) while the target keeps working 25 to 40% of the time, against at most
+  11% in training. On hours when every neighbour works, neighbours help there.
+  Training with neighbours randomly switched off (neighbour dropout) turns
+  losses of 19 to 27% into significant gains of 3 to 8%, and lowers error on
+  congested readings at all six core sensors (section 9).
 
 The hypothesis was that the gain would concentrate during congestion. With the
-default neighbours it runs the other way; with neighbours from the other
-direction, congestion stops being a loss but is not a large gain either.
+default neighbours and plain training it runs the other way. Once the model is
+trained to expect neighbours going offline, neighbours help at five of six core
+sensors and on congested readings at all six; the exception is the sensor
+congested 73% of the time.
 
 ## Results
 
@@ -242,6 +251,43 @@ That supports the time-shift explanation, with three limits:
   between periods. What shifts is the predictive relationship, not how closely
   speeds move together.
 
+### 9. Neighbour outages, and neighbour dropout
+
+METR-LA records a dead sensor as 0 mph, and every model gets a flag marking
+which inputs are real. In training, outages are mostly network-wide, so the
+target is down too and those windows teach nothing. In the test month, single
+neighbours go down for days while the target works (at 717498, three of five
+neighbours read 0 from June 22 to 25). `src/outage.py` splits the test error by
+whether every neighbour was working, and adds a third arm trained with
+**neighbour dropout**: each neighbour switched off for a whole training window
+with probability 0.1 (speed set to its 0 mph value, flag to missing). The rate
+was fixed in advance and not tuned. Original model, five seeds
+(`results/outage_summary.csv`).
+
+| Sensor | Congested | Lone neighbour outage, train / test | Gain, all neighbours working | Gain, a neighbour offline | Gain, plain training | Gain, neighbour dropout | p |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 716955 | 73% | 10.9% / 12.6% | -6.6% | -0.3% | -5.4% | -2.0% | 0.10 |
+| 773012 | 44% | 11.2% / 25.4% | +5.4% | -47.3% | -22.2% | **+8.0%** | 0.01 |
+| 717498 | 26% | 1.2% / 31.3% | +4.9% | -89.4% | -26.7% | **+5.8%** | <0.001 |
+| 772140 | 18% | 0.7% / 40.4% | +2.6% | -47.5% | -18.8% | **+3.1%** | 0.008 |
+| 717465 | 10% | 1.6% / 0.8% | +10.2% | +19.9% | +10.9% | +11.3% | <0.001 |
+| 717608 | 7% | 3.8% / 14.3% | +13.0% | -2.0% | +11.7% | +13.1% | <0.001 |
+
+- Mean MAE over the six sensors: target only 4.065, plus neighbours 4.453,
+  plus neighbours with dropout **3.833**.
+- Error on congested readings falls at all six sensors with dropout (4% to 26%).
+- This also explains section 7: the column-direction neighbours at 717498 and
+  772140 are rarely offline alone in the test month (6.3% and 1.7% of windows,
+  against 31% and 40% for the row neighbours), and at 717465 it is the column
+  neighbours that go offline (14.3%).
+- 716955 is the exception: its outage rate is the same in training and test,
+  and dropout narrows its loss without reversing it.
+- The section 8 ridge analysis drops every window containing an outage, so the
+  June shift it finds is separate from this effect and smaller.
+- This was diagnosed after examining test errors. The fix has one setting that
+  was not tuned, but a clean confirmation would choose the rate on validation
+  and test at new sensors.
+
 ## Layout
 
 | Path | What it is |
@@ -262,6 +308,10 @@ That supports the time-shift explanation, with three limits:
 | `src/timing.py` | Training and inference time (section 6) |
 | `data/processed/multi_col/` | The six core sensors with column-direction neighbours (section 7) |
 | `src/shift.py` | Value of neighbours by period, without the transformer (section 8) |
+| `src/model_v2.py`, `src/ablation.py` | TrafFormer additions (shortcut, time embeddings, spatio-temporal attention) and their ablation |
+| `src/outage.py` | Neighbour-outage split and neighbour-dropout fix (section 9) |
+| `src/demo.py`, `src/demo_train.py`, `notebooks/Demo.ipynb` | Live demo: saved models, forecast any test moment, plot |
+| `src/diagram.py` | Architecture figures in `figures/` |
 | `scripts/` | Slurm job scripts and setup notes for UMD's Zaratan cluster; `zaratan_freeflow.sh` runs sections 3 to 5 at the nine extra free-flowing sensors |
 
 ## Running it
@@ -290,6 +340,16 @@ python src/train_multi.py --data-dir multi_col --seeds 1 2 3 4 5 --out recheck_c
 # Section 8: value of neighbours by period (seconds, no GPU)
 python src/shift.py --horizon 12 --out shift_h12.csv
 python src/shift.py --horizon 3  --out shift_h3.csv
+
+# TrafFormer ablation (about 2 hours on a laptop GPU)
+python src/ablation.py
+
+# Section 9: outages and neighbour dropout (about 45 minutes)
+python src/outage.py
+
+# Live demo: train and save the demo models, then open notebooks/Demo.ipynb
+python src/demo_train.py
+python src/diagram.py
 ```
 
 The extra free-flowing sensors in sections 3 to 5 come from

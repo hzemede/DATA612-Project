@@ -38,7 +38,7 @@ def main() -> None:
     ax.set_ylim(0, 9)
     ax.axis("off")
 
-    ax.text(0.2, 8.75, "One transformer, two inputs: does seeing neighbouring sensors help?",
+    ax.text(0.2, 8.75, "One transformer, two inputs: does seeing neighboring sensors help?",
             fontsize=17, fontweight="bold", color=INK, va="top")
 
     # Data pipeline (left column)
@@ -52,7 +52,7 @@ def main() -> None:
     # The two arms
     box(ax, 4.0, 5.55, 3.2, 2.15, "Arm A: target only",
         "1 sensor x 12 steps\n[speed, real-or-missing flag]\ninput 12 x 2\n167,116 parameters", "arm_a")
-    box(ax, 4.0, 2.95, 3.2, 2.35, "Arm B: + 5 neighbours",
+    box(ax, 4.0, 2.95, 3.2, 2.35, "Arm B: + 5 neighbors",
         "6 sensors x 12 steps\n(top 5 by road-graph weight)\ninput 12 x 12\n167,756 parameters", "arm_b")
     arrow(ax, (3.3, 4.6), (4.0, 6.4))
     arrow(ax, (3.3, 4.2), (4.0, 4.1))
@@ -87,9 +87,10 @@ def main() -> None:
     box(ax, 13.3, 1.6, 2.5, 3.0, "Evaluation",
         "masked MAE in mph\n15 / 30 / 60 min\ncongested (<45 mph)\nvs free flow\npaired t-test\nacross seeds",
         "train", body_size=10)
-    box(ax, 0.2, 0.25, 12.55, 1.6, "Training (both arms identical)",
+    box(ax, 0.2, 0.05, 12.55, 1.9, "Training (both arms identical)",
         "loss: mean absolute error on real readings only   |   Adam, lr 0.001, batch 256, grad clip 5\n"
-        "validation half 1 stops training, half 2 picks the model   |   test set read once",
+        "validation half 1 stops training, half 2 picks the model   |   test set read once\n"
+        "neighbor dropout variant (Section 5.10): each neighbor switched off for a whole window with p = 0.1",
         "train", body_size=10.5)
 
     fig.savefig(ROOT / "figures" / "architecture.png", dpi=200, bbox_inches="tight",
@@ -109,16 +110,16 @@ def main() -> None:
         "+ position in the hour\n+ sensor embedding\n   (which sensor is this?)\n"
         "+ time of day (288 slots)\n+ day of week (7)", "v3")
     box(ax, 8.4, 2.3, 3.4, 2.5, "Spatio-temporal\nattention x 2",
-        "\nattends across sensors\nand time together:\ncan follow one neighbour\nand ignore another", "v3")
+        "\nattends across sensors\nand time together:\ncan follow one neighbor\nand ignore another", "v3")
     box(ax, 12.4, 2.3, 3.4, 2.5, "Head + shortcut",
         "reads the 12 target tokens\noutput = last real speed\n+ predicted change", "v3")
     for x0, x1 in [(3.6, 4.2), (7.8, 8.4), (11.8, 12.4)]:
         arrow(ax, (x0, 3.55), (x1, 3.55), color=EDGE["v3"])
     ax.text(8.0, 1.95, "Error, mean of 6 sensors (mph):  target only 4.07 -> 3.81    "
-            "+ neighbours 4.45 -> 3.97.    Arms now 320 parameters apart.",
+            "+ neighbors 4.45 -> 3.97.    Arms now 320 parameters apart.",
             ha="center", va="top", fontsize=12, color=INK)
-    ax.text(8.0, 1.35, "Time of day gives the biggest gain; with it, free-flow neighbours add about 0.\n"
-            "Attention narrows congested losses (-18.3% -> -5.9%) but does not reverse them.",
+    ax.text(8.0, 1.35, "Time of day gives the biggest gain; with it, free-flow neighbors add about 0.\n"
+            "Attention across sensors does not reliably help (significant at 1 of 6 sensors).",
             ha="center", va="top", fontsize=12, color=MUTED, linespacing=1.5)
     fig.savefig(ROOT / "figures" / "architecture_v3.png", dpi=200, bbox_inches="tight",
                 facecolor="white")

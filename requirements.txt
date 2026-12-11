@@ -7,5 +7,6 @@ tables
 torch
 joblib
 jupyter
-ipykernelscipy
+ipykernel
+scipy
 h5py

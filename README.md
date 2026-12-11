@@ -288,6 +288,26 @@ was fixed in advance and not tuned. Original model, five seeds
   was not tuned, but a clean confirmation would choose the rate on validation
   and test at new sensors.
 
+## Data
+
+Most experiments run straight from the processed windows committed in
+`data/processed/` (the original sensor, the 20 sweep sensors and the
+column-direction set), so no download is needed to reproduce sections 1 to 7,
+the ablation or section 9.
+
+The raw speed file is needed only to rebuild windows (`src/prepare.py`), for the
+period analysis (`src/shift.py`), the live demo (`src/demo.py`) and the EDA
+notebook. It is about 57 MB, so it is not in the repository:
+
+1. Download `METR-LA.h5` from the Kaggle mirror:
+   https://www.kaggle.com/datasets/annnnguyen/metr-la-dataset
+2. Put it at `data/raw/METR-LA.h5`.
+3. Check it: `python src/prepare.py --verify` rebuilds the windows for sensor
+   `773869` and compares them with the committed files; it should print
+   `ALL ARRAYS MATCH`.
+
+The adjacency matrix (`data/raw/adj_METR-LA.pkl`) is committed.
+
 ## Layout
 
 | Path | What it is |
@@ -312,6 +332,7 @@ was fixed in advance and not tuned. Original model, five seeds
 | `src/outage.py` | Neighbour-outage split and neighbour-dropout fix (section 9) |
 | `src/demo.py`, `src/demo_train.py`, `notebooks/Demo.ipynb` | Live demo: saved models, forecast any test moment, plot |
 | `src/diagram.py` | Architecture figures in `figures/` |
+| `src/fig_gain_congestion.py` | Report Figure 2: gain from neighbours against congestion rate, 20 sensors |
 | `scripts/` | Slurm job scripts and setup notes for UMD's Zaratan cluster; `zaratan_freeflow.sh` runs sections 3 to 5 at the nine extra free-flowing sensors |
 
 ## Running it
@@ -350,6 +371,9 @@ python src/outage.py
 # Live demo: train and save the demo models, then open notebooks/Demo.ipynb
 python src/demo_train.py
 python src/diagram.py
+
+# Report Figure 2 (seconds)
+python src/fig_gain_congestion.py
 ```
 
 The extra free-flowing sensors in sections 3 to 5 come from

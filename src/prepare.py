@@ -12,8 +12,8 @@ files, and every one must match.
     python src/prepare.py --sensors 773869 767541 717447 --k 5
     python src/prepare.py --all-sensors --k 5 --min-congestion 0.05
 
-Needs data/raw/METR-LA.h5, which is gitignored. Download it from the same
-source used for the adjacency matrix and drop it in data/raw/.
+Needs data/raw/METR-LA.h5, which is committed with the repository (originally
+from https://www.kaggle.com/datasets/annnnguyen/metr-la-dataset).
 """
 from __future__ import annotations
 
@@ -41,8 +41,10 @@ def load_raw() -> tuple[pd.DataFrame, list[str], np.ndarray]:
     """Load the speed table and the adjacency matrix, with columns aligned."""
     h5 = RAW_DIR / "METR-LA.h5"
     if not h5.exists():
-        sys.exit(f"Missing {h5}.\nThis file is gitignored. Download METR-LA.h5 "
-                 f"and place it in {RAW_DIR}/ before running this.")
+        sys.exit(f"Missing {h5}.\nIt is committed with the repository; restore it "
+                 f"with `git checkout -- data/raw/METR-LA.h5`, or download it from "
+                 f"https://www.kaggle.com/datasets/annnnguyen/metr-la-dataset "
+                 f"and place it in {RAW_DIR}/.")
 
     # Read with h5py rather than PyTables. The file is a pandas HDF5 table, so
     # the arrays sit at known paths and h5py gets them directly. PyTables needs

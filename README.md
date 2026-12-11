@@ -290,23 +290,21 @@ was fixed in advance and not tuned. Original model, five seeds
 
 ## Data
 
-Most experiments run straight from the processed windows committed in
-`data/processed/` (the original sensor, the 20 sweep sensors and the
-column-direction set), so no download is needed to reproduce sections 1 to 7,
-the ablation or section 9.
+Everything needed is in the repository, so no download is required:
 
-The raw speed file is needed only to rebuild windows (`src/prepare.py`), for the
-period analysis (`src/shift.py`), the live demo (`src/demo.py`) and the EDA
-notebook. It is about 57 MB, so it is not in the repository:
+- `data/raw/METR-LA.h5`: the raw speed table (34,272 time steps by 207 sensors,
+  about 57 MB), originally from the Kaggle mirror
+  https://www.kaggle.com/datasets/annnnguyen/metr-la-dataset
+- `data/raw/adj_METR-LA.pkl`: the directed adjacency matrix
+- `data/processed/`: the model-ready windows for the original sensor, the 20
+  sweep sensors and the column-direction set
 
-1. Download `METR-LA.h5` from the Kaggle mirror:
-   https://www.kaggle.com/datasets/annnnguyen/metr-la-dataset
-2. Put it at `data/raw/METR-LA.h5`.
-3. Check it: `python src/prepare.py --verify` rebuilds the windows for sensor
-   `773869` and compares them with the committed files; it should print
-   `ALL ARRAYS MATCH`.
-
-The adjacency matrix (`data/raw/adj_METR-LA.pkl`) is committed.
+Most experiments read the processed windows directly. The raw file is used to
+rebuild windows (`src/prepare.py`), for the period analysis (`src/shift.py`),
+the live demo (`src/demo.py`) and the EDA notebook. To check that the raw file
+and the processed windows agree, run `python src/prepare.py --verify`, which
+rebuilds the windows for sensor `773869`, compares them with the committed
+files and should print `ALL ARRAYS MATCH`.
 
 ## Layout
 
